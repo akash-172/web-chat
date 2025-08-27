@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken");
-const Message = require("../models/Message");
+const Message = require("../models/message");
 const { setUserOnline, setUserOffline } = require("../services/onlineService");
 const { messageDTO } = require("../dto/messageDTO");
 

@@ -1,5 +1,5 @@
 // services/authService.js
-const User = require("../models/User");
+const User = require("../models/user");
 const { generateToken, setTokenCookie } = require("./authTokenService");
 const { normalizeEmail } = require("../utils/validators");
 
