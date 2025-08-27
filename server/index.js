@@ -23,9 +23,12 @@ const startServer = async () => {
     app.use(express.json());
     app.use(cookieParser());
     app.use(helmet());
+
+    const allowedOrigins = [process.env.CLIENT_URL, "http://localhost:5173"];
+
     app.use(
       cors({
-        origin: process.env.CLIENT_URL || "http://localhost:5173",
+        origin: allowedOrigins,
         credentials: true,
       })
     );
@@ -34,7 +37,9 @@ const startServer = async () => {
     app.use("/api/auth", require("./src/routes/authRoutes"));
     app.use("/api/user", require("./src/routes/userRoutes"));
 
-    app.get("/", (req, res) => res.send("Chat API is running..."));
+    app.get("/", (req, res) =>
+      res.json({ status: "ok", message: "Chat API running" })
+    );
 
     // 404 Middleware
     app.use((req, res, next) => {
@@ -60,7 +65,7 @@ const startServer = async () => {
     const server = http.createServer(app);
     const io = new Server(server, {
       cors: {
-        origin: process.env.CLIENT_URL || "http://localhost:5173",
+        origin: process.env.CLIENT_URL,
         credentials: true,
       },
     });
@@ -68,8 +73,11 @@ const startServer = async () => {
     chatSocket(io);
 
     const PORT = process.env.PORT || 5000;
+
     server.listen(PORT, () =>
-      console.log(`🚀 Server running on http://localhost:${PORT}`)
+      console.log(
+        `🚀 Server running on port ${PORT} in ${process.env.NODE_ENV} mode`
+      )
     );
 
     // Graceful shutdown
