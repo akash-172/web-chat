@@ -1,0 +1,68 @@
+# ===============================
+# Node.js / Server (Express APIs)
+# ===============================
+/server/node_modules
+/server/.env
+/server/.env.local
+/server/.env.*.local
+/server/logs
+/server/*.log
+
+# PM2 logs / process IDs
+/server/pids
+/server/*.pid
+/server/*.seed
+/server/*.pid.lock
+
+# Server build / cache
+/server/dist
+/server/build
+/server/.cache
+
+# ===============================
+# Client (React + Vite frontend)
+# ===============================
+/client/node_modules
+/client/dist
+/client/.cache
+/client/.vite
+/client/coverage
+/client/.vitest
+
+# Lock files (optional – keep if you want consistent deps)
+# /client/package-lock.json
+# /server/package-lock.json
+
+# ===============================
+# Global env / logs
+# ===============================
+.env
+.env.local
+.env.*.local
+*.log
+logs
+
+# ===============================
+# Testing / Coverage
+# ===============================
+coverage
+*.lcov
+
+# ===============================
+# OS / IDE system files
+# ===============================
+.DS_Store
+Thumbs.db
+
+# JetBrains / IntelliJ IDEA
+.idea/
+
+# VS Code settings (keep shared JSON configs if needed)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Temporary / swap files
+*.tmp
+*.swp
+*.swo
